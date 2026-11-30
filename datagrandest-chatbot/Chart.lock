@@ -1,9 +1,9 @@
 dependencies:
 - name: phoenix-helm
   repository: oci://registry-1.docker.io/arizephoenix
-  version: 2.0.35
+  version: 2.0.44
 - name: postgresql
   repository: oci://ghcr.io/camptocamp/charts-gs
   version: 15.5.2
-digest: sha256:24ad598b1fa9787a7ae1d25ff32caaef594ae978ce17eb841eba59fea0c0503d
-generated: "2025-09-04T14:44:36.264399534+02:00"
+digest: sha256:824d04c550ce26b516c4a9f5ebc54e4e39bcf867f67aec9bc0691590a47e27a7
+generated: "2026-11-30T16:12:10.000355507+01:00"
