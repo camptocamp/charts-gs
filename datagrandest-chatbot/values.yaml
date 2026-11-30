@@ -55,6 +55,22 @@ backend:
     schedule: "0 */2 * * *"
     successfulJobsHistoryLimit: 3
     restartPolicy: Never
+  # -- Startup probe: the backend needs ~30s (more under CPU pressure) to start its workers.
+  # Liveness and readiness probes only start once it succeeds.
+  startupProbe:
+    httpGet:
+      path: /healthz
+      port: http
+    periodSeconds: 5
+    failureThreshold: 36  # up to 3 minutes
+  livenessProbe:
+    httpGet:
+      path: /healthz
+      port: http
+  readinessProbe:
+    httpGet:
+      path: /healthz
+      port: http
   resources: {}
   podSecurityContext:
     runAsNonRoot: true

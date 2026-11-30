@@ -105,14 +105,18 @@ spec:
         - name: http
           containerPort: 8000
           protocol: TCP
+        {{- with $webapp.startupProbe }}
+        startupProbe:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+        {{- with $webapp.livenessProbe }}
         livenessProbe:
-          httpGet:
-            path: /healthz
-            port: http
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+        {{- with $webapp.readinessProbe }}
         readinessProbe:
-          httpGet:
-            path: /healthz
-            port: http
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
         volumeMounts:
         - name: app-data
           mountPath: /app/data
