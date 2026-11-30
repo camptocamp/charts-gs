@@ -2663,6 +2663,27 @@ entries:
   datagrandest-chatbot:
   - apiVersion: v2
     appVersion: 0.1.0
+    created: "2026-11-30T16:03:34.322473381Z"
+    dependencies:
+    - alias: phoenix
+      condition: phoenix.enabled
+      name: phoenix-helm
+      repository: oci://registry-1.docker.io/arizephoenix
+      version: 2.0.44
+    - alias: database
+      condition: database.builtin
+      name: postgresql
+      repository: oci://ghcr.io/camptocamp/charts-gs
+      version: 15.5.2
+    description: A Helm chart for deploying DataGrandEst chatbot
+    digest: 5bf3c16cf03c72049455be3da04a44576447575ef5a756f1ed9cf5194400bb8c
+    name: datagrandest-chatbot
+    type: application
+    urls:
+    - https://github.com/camptocamp/charts-gs/releases/download/datagrandest-chatbot-0.8.2/datagrandest-chatbot-0.8.2.tgz
+    version: 0.8.2
+  - apiVersion: v2
+    appVersion: 0.1.0
     created: "2026-11-30T15:14:13.847913994Z"
     dependencies:
     - alias: phoenix
@@ -14893,4 +14914,4 @@ entries:
     urls:
     - https://github.com/camptocamp/charts-gs/releases/download/wireproxy-0.1.0/wireproxy-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-30T15:14:13.85125998Z"
+generated: "2026-11-30T16:03:34.326057174Z"
