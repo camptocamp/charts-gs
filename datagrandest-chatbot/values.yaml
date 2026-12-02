@@ -7,7 +7,8 @@ backend:
   replicaCount: 1
   image:
     repository: ghcr.io/camptocamp/datagrandest-assistant/backend
-    imagePullPolicy: IfNotPresent
+    # Used by the backend Deployment and the CMS/metadata CronJobs.
+    pullPolicy: IfNotPresent
     tag: sha-974b4a8
   config:
     domain: "localhost"
