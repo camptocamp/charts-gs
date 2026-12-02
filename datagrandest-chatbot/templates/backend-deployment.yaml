@@ -44,7 +44,7 @@ spec:
       containers:
       - name: backend
         image: "{{ $webapp.image.repository }}:{{ $webapp.image.tag }}"
-        imagePullPolicy: {{ $webapp.image.imagePullPolicy }}
+        imagePullPolicy: {{ $webapp.image.pullPolicy }}
         env: {{ not (empty $webapp.extraEnv) | ternary nil "" }}
           {{- range $key, $value := $webapp.extraEnv }}
           - name: {{ $key }}
