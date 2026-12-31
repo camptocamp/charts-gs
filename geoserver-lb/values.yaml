@@ -25,6 +25,14 @@ geoserver:
   extra_environment: []
   extra_volumes: []
   extra_volumeMounts: []
+  # Temporary directory of GeoServer (java.io.tmpdir, /tmp/jetty), stored in an emptyDir.
+  # WFS (e.g. SHAPE-ZIP) and WCS exports are written there before being sent to the client.
+  tmpDir:
+    # Limit per slave: up to replicas x sizeLimit can be used on the disk of a single node.
+    # The pod is evicted (then recreated) when the directory grows over this size, so keep it
+    # above your largest legitimate exports. Also limit the size of the exports in GeoServer
+    # itself (WFS maxFeatures, WCS maxInputMemory/maxOutputMemory). Set to "" for no limit.
+    sizeLimit: 5Gi
   extraContainers: []
   podAnnotations: {}
   volumes:
