@@ -36,6 +36,13 @@ spec:
           emptyDir: {}
         - name: geoserver-webapp
           emptyDir: {}
+        - name: geoserver-tmp
+          {{- if .Values.geoserver.tmpDir.sizeLimit }}
+          emptyDir:
+            sizeLimit: {{ .Values.geoserver.tmpDir.sizeLimit }}
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
         - name: geoserver-tiles
           persistentVolumeClaim:
             claimName: georchestra-geoserver-tiles
@@ -233,6 +240,8 @@ spec:
             name: geoserver-webapp
           - mountPath: /mnt/geoserver_tiles
             name: geoserver-tiles
+          - mountPath: /tmp/jetty
+            name: geoserver-tmp
           {{- if .Values.geoserver.extra_volumeMounts }}
             {{ .Values.geoserver.extra_volumeMounts | toYaml | nindent 10 }}
           {{- end }}
