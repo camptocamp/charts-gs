@@ -7413,6 +7413,16 @@ entries:
   geoserver-lb:
   - apiVersion: v2
     appVersion: 22.0.4
+    created: "2026-12-31T09:14:38.259096998Z"
+    description: A Helm chart for deploying geoserver loadbalanced
+    digest: f429e59bd80282353ae656bb2783e6957f8b69ef6d3aa657bbbf21b752672b5f
+    name: geoserver-lb
+    type: application
+    urls:
+    - https://github.com/camptocamp/charts-gs/releases/download/geoserver-lb-1.12.0/geoserver-lb-1.12.0.tgz
+    version: 1.12.0
+  - apiVersion: v2
+    appVersion: 22.0.4
     created: "2026-10-01T20:13:10.05455559Z"
     description: A Helm chart for deploying geoserver loadbalanced
     digest: 888d1251638bff4aa4c2cb926348760242cc3558f78dc2fb13bd043552164626
@@ -14935,4 +14945,4 @@ entries:
     urls:
     - https://github.com/camptocamp/charts-gs/releases/download/wireproxy-0.1.0/wireproxy-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-02T16:51:31.126378799Z"
+generated: "2026-12-31T09:14:38.262626824Z"
